@@ -1,0 +1,17 @@
+services:
+  frontend:
+    build:
+      secrets:
+        - proxy_ca
+  webapi:
+    build:
+      secrets:
+        - proxy_ca
+  asset-processor:
+    build:
+      secrets:
+        - proxy_ca
+
+secrets:
+  proxy_ca:
+    file: ${CODEX_PROXY_CERT:?set CODEX_PROXY_CERT to the build proxy CA file}

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+unset ART_DEV_POSTGRES_PASSWORD ART_DEV_WORKER_API_KEY COMPOSE_PROJECT_NAME
+args=(--env-file .env.local -p modelibr-art-dev -f compose.yaml)
+if [[ -n ${CODEX_PROXY_CERT:-} ]]; then
+  args+=(-f compose.proxy-ca.yaml)
+fi
+
+if [[ ! -s .env.local ]]; then
+  if docker volume inspect modelibr-art-dev_postgres >/dev/null 2>&1; then
+    printf 'Existing development database requires its original dev/isolated/.env.local.\n' >&2
+    exit 1
+  fi
+  postgres_password=$(openssl rand -hex 24)
+  worker_api_key=$(openssl rand -hex 24)
+  umask 077
+  (
+    set -o noclobber
+    printf 'ART_DEV_POSTGRES_PASSWORD=%s\nART_DEV_WORKER_API_KEY=%s\n' \
+      "$postgres_password" "$worker_api_key" > .env.local
+  )
+fi
+
+exec docker compose "${args[@]}" "$@"

@@ -74,6 +74,7 @@ describe('NewTabPage', () => {
     expect(screen.getByText('Models')).toBeInTheDocument()
     expect(screen.getByText('Global Materials')).toBeInTheDocument()
     expect(screen.getByText('Multi-Model Textures')).toBeInTheDocument()
+    expect(screen.getByText('Art Production')).toBeInTheDocument()
     expect(screen.getByText('Projects')).toBeInTheDocument()
     expect(screen.getByText('Settings')).toBeInTheDocument()
 

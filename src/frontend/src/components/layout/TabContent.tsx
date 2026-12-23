@@ -9,6 +9,11 @@ import { ModelList } from '@/features/models'
 import { useTabContext } from '@/hooks/useTabContext'
 import { type Tab, TextureSetKind } from '@/types'
 
+const ArtProductionPage = lazy(() =>
+  import('@/features/art-production').then(module => ({
+    default: module.ArtProductionPage,
+  }))
+)
 const ModelViewer = lazy(() =>
   import('@/features/model-viewer').then(module => ({
     default: module.ModelViewer,
@@ -199,6 +204,9 @@ export function TabContent({ tab }: TabContentProps): JSX.Element {
           )
         }
         return <PackViewer packId={parseInt(tab.packId)} tabId={tab.id} />
+
+      case 'artProduction':
+        return <ArtProductionPage tabId={tab.id} />
 
       case 'projects':
         return <ProjectList />

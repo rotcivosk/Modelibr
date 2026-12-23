@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
 
 import { type StoreNames } from './db/demoDb'
+import { artProductionHandlers } from './dynamic-demo/artProductionHandlers'
 import { assetStoreHandlers } from './dynamic-demo/assetStoreHandlers'
 import { containerHandlers } from './dynamic-demo/containerHandlers'
 import {
@@ -4114,5 +4115,6 @@ export const dynamicDemoHandlers = [
 
   ...assetStoreHandlers,
   ...containerHandlers,
+  ...artProductionHandlers,
   ...systemHandlers,
 ]

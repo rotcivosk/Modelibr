@@ -152,6 +152,14 @@ const TILES: Tile[] = [
 
   // ── Organize ──────────────────────────────────────────────────────────────
   {
+    key: 'art-production',
+    group: 'organize',
+    icon: 'pi-clipboard',
+    label: 'Art Production',
+    description: 'Track characters and props across production stages.',
+    targetType: 'artProduction',
+  },
+  {
     key: 'projects',
     group: 'organize',
     icon: 'pi-briefcase',
@@ -242,6 +250,7 @@ const RECENT_TAB_ICON: Partial<Record<TabType, string>> = {
   environmentMapViewer: 'pi-globe',
   packs: 'pi-inbox',
   packViewer: 'pi-folder-open',
+  artProduction: 'pi-clipboard',
   projects: 'pi-briefcase',
   projectViewer: 'pi-briefcase',
   sprites: 'pi-image',

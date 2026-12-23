@@ -242,6 +242,8 @@ export function getTabLabel(
     case 'packViewer':
       if (packName) return packName
       return packId ? `Pack ${packId}` : 'Pack Viewer'
+    case 'artProduction':
+      return 'Art Production'
     case 'projects':
       return 'Projects'
     case 'projectViewer':

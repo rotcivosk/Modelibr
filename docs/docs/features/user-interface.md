@@ -40,6 +40,7 @@ The interface is split into **two panels** (left and right), each containing mul
 | ------------------ | ------------------------------------------------------ |
 | **Packs**          | Reusable asset bundles                                 |
 | **Projects**       | Project workspaces                                     |
+| **Art Production** | Track characters and props and link library assets     |
 | **Asset Store**    | Import packs from your store library (optional)        |
 | **History**        | Recent uploads, renames, and version bumps             |
 | **Recycled Files** | Recover deleted items                                  |

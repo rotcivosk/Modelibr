@@ -139,6 +139,7 @@ const manifestOutputs = [...read("docs/videos/video-manifest.js").matchAll(
         environmentMapViewer: "Environment Map Viewer",
         packs: "Packs",
         packViewer: "Pack",
+        artProduction: "Art Production",
         projects: "Projects",
         projectViewer: "Project",
         sprites: "Sprites",

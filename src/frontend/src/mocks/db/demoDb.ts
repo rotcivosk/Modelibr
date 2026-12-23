@@ -9,8 +9,10 @@
  */
 import { type DBSchema, type IDBPDatabase, openDB } from 'idb'
 
-import { buildBaseMeshSeed } from './baseMeshesSeed'
+import { type ProductionInput } from '@/features/art-production/types'
 import { type UvStatus } from '@/shared/types/uvStatus'
+
+import { buildBaseMeshSeed } from './baseMeshesSeed'
 
 // ─── Schema ─────────────────────────────────────────────────────────────
 
@@ -393,6 +395,7 @@ interface DemoDbSchema extends DBSchema {
   environmentMaps: { key: number; value: DemoEnvironmentMap }
   packs: { key: number; value: DemoPack }
   projects: { key: number; value: DemoProject }
+  artProduction: { key: number; value: ProductionInput & { id: number } }
   modelCategories: { key: number; value: DemoCategory }
   textureSetCategories: { key: number; value: DemoCategory }
   environmentMapCategories: { key: number; value: DemoCategory }
@@ -412,7 +415,7 @@ let dbPromise: Promise<IDBPDatabase<DemoDbSchema>> | null = null
 
 export function getDb(): Promise<IDBPDatabase<DemoDbSchema>> {
   if (!dbPromise) {
-    dbPromise = openDB<DemoDbSchema>('modelibr-demo', 8, {
+    dbPromise = openDB<DemoDbSchema>('modelibr-demo', 9, {
       upgrade(db, oldVersion) {
         if (oldVersion < 1) {
           db.createObjectStore('models', { keyPath: 'id' })
@@ -473,6 +476,9 @@ export function getDb(): Promise<IDBPDatabase<DemoDbSchema>> {
             db.createObjectStore('scriptTemplates', { keyPath: 'id' })
           }
         }
+        if (oldVersion < 9) {
+          db.createObjectStore('artProduction', { keyPath: 'id' })
+        }
       },
     })
   }
@@ -515,6 +521,7 @@ export type StoreNames =
   | 'environmentMaps'
   | 'packs'
   | 'projects'
+  | 'artProduction'
   | 'modelCategories'
   | 'textureSetCategories'
   | 'environmentMapCategories'

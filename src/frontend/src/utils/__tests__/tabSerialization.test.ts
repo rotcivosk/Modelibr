@@ -64,6 +64,21 @@ describe('Tab Serialization (Browser Refresh Compatibility)', () => {
     jest.clearAllMocks()
   })
 
+  it('restores Art Production in both tab parsers', async () => {
+    expect(parseCompactTabFormat('artProduction')).toEqual([
+      expect.objectContaining({
+        type: 'artProduction',
+        label: 'Art Production',
+      }),
+    ])
+    expect(await parseCompactTabFormatAsync('artProduction')).toEqual([
+      expect.objectContaining({
+        type: 'artProduction',
+        label: 'Art Production',
+      }),
+    ])
+  })
+
   describe('getTabLabel', () => {
     it('should return correct labels for different tab types', () => {
       expect(getTabLabel('modelList')).toBe('Models')

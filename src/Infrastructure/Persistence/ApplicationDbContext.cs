@@ -84,6 +84,7 @@ namespace Infrastructure.Persistence
         public DbSet<Material> Materials => Set<Material>();
         public DbSet<Pack> Packs => Set<Pack>();
         public DbSet<Project> Projects => Set<Project>();
+        public DbSet<ArtProductionItem> ArtProductionItems => Set<ArtProductionItem>();
         public DbSet<ModelCategory> ModelCategories => Set<ModelCategory>();
         public DbSet<TextureSetCategory> TextureSetCategories => Set<TextureSetCategory>();
         public DbSet<ModelTag> ModelTags => Set<ModelTag>();
@@ -832,6 +833,47 @@ namespace Infrastructure.Persistence
 
                 entity.HasIndex(ci => new { ci.ProjectId, ci.FileId }).IsUnique();
                 entity.HasIndex(ci => new { ci.ProjectId, ci.SortOrder });
+            });
+
+            modelBuilder.Entity<ArtProductionItem>(entity =>
+            {
+                entity.HasKey(item => item.Id);
+                entity.Property(item => item.Name).IsRequired().HasMaxLength(ArtProductionItem.MaxNameLength);
+                entity.Property(item => item.Description).HasMaxLength(ArtProductionItem.MaxDescriptionLength);
+                entity.Property(item => item.Kind).HasConversion<string>().HasMaxLength(20);
+                entity.Property(item => item.Dimension).HasConversion<string>().HasMaxLength(20);
+                entity.Property(item => item.Status).HasConversion<string>().HasMaxLength(20);
+                entity.Property(item => item.ThumbnailAssetType).HasConversion<string>().HasMaxLength(20);
+                entity.Property(item => item.Revision).IsConcurrencyToken();
+
+                entity.HasOne(item => item.Project).WithMany()
+                    .HasForeignKey(item => item.ProjectId).OnDelete(DeleteBehavior.SetNull);
+                entity.HasMany(item => item.Assets).WithOne()
+                    .HasForeignKey(asset => asset.ArtProductionItemId).OnDelete(DeleteBehavior.Cascade);
+                entity.Navigation(item => item.Assets).HasField("_assets");
+                entity.HasIndex(item => new { item.Kind, item.ProjectId, item.Dimension, item.Status });
+            });
+
+            modelBuilder.Entity<ArtProductionAsset>(entity =>
+            {
+                entity.ToTable("ArtProductionAssets", table => table.HasCheckConstraint(
+                    "CK_ArtProductionAssets_SingleTarget",
+                    "num_nonnulls(\"ModelId\", \"SpriteId\", \"TextureSetId\", \"SoundId\") = 1"));
+                entity.HasKey(asset => asset.Id);
+                entity.Ignore(asset => asset.Reference);
+                entity.HasOne(asset => asset.Model).WithMany().HasForeignKey(asset => asset.ModelId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(asset => asset.Sprite).WithMany().HasForeignKey(asset => asset.SpriteId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(asset => asset.TextureSet).WithMany().HasForeignKey(asset => asset.TextureSetId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(asset => asset.Sound).WithMany().HasForeignKey(asset => asset.SoundId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(asset => new { asset.ArtProductionItemId, asset.ModelId }).IsUnique();
+                entity.HasIndex(asset => new { asset.ArtProductionItemId, asset.SpriteId }).IsUnique();
+                entity.HasIndex(asset => new { asset.ArtProductionItemId, asset.TextureSetId }).IsUnique();
+                entity.HasIndex(asset => new { asset.ArtProductionItemId, asset.SoundId }).IsUnique();
             });
 
             // Configure Stage entity

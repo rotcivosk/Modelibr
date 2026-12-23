@@ -30,6 +30,8 @@ const getTabIcon = (tabType: Tab['type']): string => {
       return 'pi pi-inbox'
     case 'packViewer':
       return 'pi pi-folder-open'
+    case 'artProduction':
+      return 'pi pi-clipboard'
     case 'projects':
       return 'pi pi-briefcase'
     case 'projectViewer':
@@ -87,6 +89,8 @@ const getTabTooltip = (tab: Tab): string => {
     case 'packViewer': {
       return `Pack: ${tab.label || tab.packId || 'Unknown'}`
     }
+    case 'artProduction':
+      return 'Art Production'
     case 'projects':
       return 'Projects'
     case 'projectViewer':

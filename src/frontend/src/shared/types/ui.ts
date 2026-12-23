@@ -10,6 +10,7 @@ export type TabType =
   | 'environmentMapViewer'
   | 'packs'
   | 'packViewer'
+  | 'artProduction'
   | 'projects'
   | 'projectViewer'
   | 'sprites'

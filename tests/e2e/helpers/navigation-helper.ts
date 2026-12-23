@@ -37,6 +37,7 @@ const TILE_LABELS: Record<string, string> = {
     scenes: "Scenes",
     packs: "Packs",
     projects: "Projects",
+    artProduction: "Art Production",
     assetStore: "Asset Store",
     history: "History",
     recycledFiles: "Recycled Files",
